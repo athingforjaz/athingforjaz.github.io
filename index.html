@@ -177,14 +177,6 @@
       color: var(--coral);
     }
 
-    .hero-title {
-      font-family: 'Indie Flower', cursive;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--violet);
-      margin-bottom: 1.5rem;
-    }
-
     .hero-description {
       font-size: 1.05rem;
       line-height: 1.75;
@@ -196,6 +188,7 @@
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
+      padding-bottom:50px;
     }
 
     .btn {
@@ -250,30 +243,6 @@
       50% { transform: translateY(-12px) rotate(1deg); }
     }
 
-    .headshot-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, var(--yellow) 0%, #FFD166 100%);
-    }
-
-    .headshot-placeholder .ph-emoji { font-size: 5rem; }
-
-    .headshot-placeholder p {
-      font-family: 'Caveat', cursive;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy);
-      opacity: 0.6;
-      text-align: center;
-      padding: 0 1rem;
-    }
-
-    /* Real headshot (unhide by replacing the placeholder) */
     .headshot-frame img {
       width: 100%;
       height: 100%;
@@ -298,7 +267,10 @@
 
     .badge-1 { top: 10px; right: -30px; background: var(--coral); color: var(--white); transform: rotate(8deg); }
     .badge-2 { bottom: 40px; right: -40px; background: var(--violet); color: var(--white); transform: rotate(-5deg); }
-    .badge-3 { bottom: 10px; left: -20px; background: var(--green); transform: rotate(4deg); }
+    .badge-3 { bottom: 10px; left: -20px; background: var(--green); transform: rotate(5deg); }
+    .badge-4 { top: 70px;    left:  -65px; background: var(--yellow);   color: var(--navy);  transform: rotate(-7deg); }
+    .badge-5 { top: 155px;   right: -55px; background: var(--teal);     color: var(--navy);  transform: rotate(4deg);  }
+    .badge-6 { bottom:140px; left: -50px; background: var(--pink-deep);color: var(--white); transform: rotate(-4deg); }
 
     /* Scattered folk motifs */
     .folk-deco {
@@ -313,8 +285,10 @@
       to { transform: rotate(360deg); }
     }
 
-    .folk-deco-1 { top: 30px; left: -50px; }
-    .folk-deco-2 { bottom: 80px; right: -60px; animation-direction: reverse; font-size: 1.5rem; }
+    .folk-deco-1 { top: 20px; left: 120px; }
+    .folk-deco-2 { bottom: 150px; right: 80px;  font-size: 1.5rem; }
+    .folk-deco-3 { bottom: 50px; left: 140px; animation-direction: reverse;}
+    .folk-deco-4 { top: 50px; right: 130px; animation-direction: reverse; font-size: 1.5rem; }
 
     /* ── DIVIDER ── */
     .wavy-divider {
@@ -726,6 +700,10 @@
       .headshot-frame { width: 260px; height: 300px; }
       .badge-1 { right: 0; }
       .badge-2 { right: 0; }
+      .badge-5 { right: 0; }
+      .badge-3 { left: 0; }
+      .badge-4 { left: 0; }
+      .badge-6 { left: 0; }
       #bio .container { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
       .hero-cta { justify-content: center; }
@@ -738,7 +716,7 @@
 <!-- ── NAV ── -->
 <nav>
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo">🌸 Jasmine Davis</a>
+    <a href="#hero" class="nav-logo">🌸 Jasmine Davis, Dance Caller</a>
     <ul>
       <li><a href="#bio">About</a></li>
       <li><a href="#dances">Dances</a></li>
@@ -755,7 +733,6 @@
       <div class="hero-text fade-up">
         <div class="hero-eyebrow">✦ Contra Dance Caller ✦</div>
         <h1 class="hero-name">Jasmine Davis</h1>
-        <div class="hero-title"></div>Dance Caller · Wrangler of Joyful Chaos</div>
         <p class="hero-description">
           Bringing the warmth, wit, and wild energy of contra dance to
           weddings, festivals, community dances, and every celebration
@@ -770,21 +747,19 @@
       <div class="headshot-wrap fade-up">
         <span class="folk-deco folk-deco-1">🌻</span>
         <span class="folk-deco folk-deco-2">🌺</span>
+        <span class="folk-deco folk-deco-3">🌼</span>
+        <span class="folk-deco folk-deco-4">🌷</span>
         <div class="headshot-frame">
-          <!-- 
-            To add your headshot: replace the .headshot-placeholder div below with:
-            <img src="your-photo.jpg" alt="Jasmine Davis, contra dance caller" />
-          -->
-          <!-- <div class="headshot-placeholder">
-            <span class="ph-emoji">🌸</span>
-            <p>Your headshot goes here!</p>
-          </div> -->
           <img src="jasmine-davis-contra-dance-caller.jpg" alt="Jasmine Davis, contra dance caller" />
 
         </div>
         <span class="badge badge-1">✦ Weddings ✦</span>
-        <span class="badge badge-2">🎵 Live Band Friendly</span>
-        <span class="badge badge-3">All Ages!</span>
+        <span class="badge badge-2">Let's Boogie</span>
+        <span class="badge badge-3">All Ages</span>
+        <span class="badge badge-4">Fun and Friendly!</span>
+        <span class="badge badge-5">🎵 Live Band Friendly</span>
+        <span class="badge badge-6">Joyful and Accessible</span>
+
       </div>
     </div>
   </div>
@@ -799,13 +774,11 @@
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
         <div class="bio-text">
           <p>
-            I've been dancing for over 10 years, and what started as a
-            deep love of community and movement quickly became my greatest joy.
-            There is nothing quite like watching a room full of strangers become a
-            swirling, laughing, joyful community through dance.
+            I've been dancing for over 15 years and what began as a way to challenge my brain and body quickly became a lifelong love of dancing.
+            There's nothing quite like watching a room full of strangers twirl their way into a community over the course of an evening or weekend.
           </p>
           <p>
-            I specialize in making every event feel accessible and warm — whether
+            I specialize in making every event feel accessible and fun, whether
             you've danced contra a hundred times or never heard the word "do-si-do"
             in your life. My calling style is clear, energetic, and always a little
             bit playful.
@@ -873,13 +846,8 @@
         </div>
         <div class="testimonial-card card-accent-3">
           <span class="quote-mark">"</span>
-          <p>Professional, flexible, and just plain fun. Jasmine worked perfectly with our live band and had great energy from the very first call to the very last.</p>
-          <div class="attrib">🎶 Band Feedback</div>
-        </div>
-        <div class="testimonial-card card-accent-4">
-          <span class="quote-mark">"</span>
-          <p>Our community center hired Jasmine for our family night and it was an absolute hit — ages 5 to 85 were all on the floor and smiling!</p>
-          <div class="attrib">🌺 Organizer Feedback</div>
+          <p>Wow! It's clear that a lot of thought and intention goes into your dance selections, and our group really appreciates your clear instruction and effervescence!</p>
+          <div class="attrib">🎶 Organizer Feedback</div>
         </div>
       </div>
     </div>
@@ -891,31 +859,8 @@
   <div class="container">
     <div class="fade-up">
       <span class="section-tag dances-tag">💃 Dances I Love to Call</span>
-      <h2>A Taste of the Repertoire</h2>
-      <p class="dances-intro">
-        These are some of my favorite dances to call: the ones that make a room light up.
-      </p>
+      <h2>A Peek At My Favorite Dances</h2>
       <div class="dances-grid">
-
-        <div class="dance-card dc-coral fade-up">
-          <div class="dance-card-title">Peace Thru Dance</div>
-          <div class="dance-card-choreographer" style="color:var(--coral);">by Perry Shafran</div>
-          <div class="dance-card-meta">
-            <span class="dance-pill pill-beginner">Beginner Friendly</span>
-            <span class="dance-pill pill-playful">Communal</span>
-          </div>
-          <div class="dance-card-notes">Brings everyone together to emphasize our communal joy.</div>
-        </div>
-
-        <div class="dance-card dc-teal fade-up">
-          <div class="dance-card-title">Autumn Air</div>
-          <div class="dance-card-choreographer" style="color:var(--teal);">by Cary Ravitz</div>
-          <div class="dance-card-meta">
-            <span class="dance-pill pill-intermediate">Intermediate</span>
-            <span class="dance-pill pill-smooth">Smooth</span>
-          </div>
-          <div class="dance-card-notes">Elegant and flowing, with enough spice for experienced dancers while still being accessible.</div>
-        </div>
 
         <div class="dance-card dc-violet fade-up">
           <div class="dance-card-title">Love and Kisses</div>
@@ -937,6 +882,16 @@
           <div class="dance-card-notes">Easy moves for dancing grooves. And you get to spend plenty of time with your partner!</div>
         </div>
 
+        <div class="dance-card dc-teal fade-up">
+          <div class="dance-card-title">Autumn Air</div>
+          <div class="dance-card-choreographer" style="color:var(--teal);">by Cary Ravitz</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill pill-intermediate">Intermediate</span>
+            <span class="dance-pill pill-smooth">Smooth</span>
+          </div>
+          <div class="dance-card-notes">Elegant and flowing, with enough spice for experienced dancers while still being accessible.</div>
+        </div>
+
         <div class="dance-card dc-green fade-up">
           <div class="dance-card-title">Delphiniums and Daisies</div>
           <div class="dance-card-choreographer" style="color:var(--green);">by Tanya Rotenberg</div>
@@ -947,13 +902,24 @@
           <div class="dance-card-notes">Lovely to call, lovely to dance. Smooth, satisfying, beautiful.</div>
         </div>
 
-        <div class="dance-card dc-pink fade-up" style="background: rgba(247,127,161,0.1);">
-          <div class="dance-card-title">More coming soon…</div>
-          <div class="dance-card-choreographer" style="color:var(--pink-deep);">by Jasmine Davis ✨</div>
+        <div class="dance-card dc-violet fade-up">
+          <div class="dance-card-title">Pigtown Petronella</div>
+          <div class="dance-card-choreographer" style="color:var(--violet);">by Cary Ravitz</div>
           <div class="dance-card-meta">
-            <span class="dance-pill" style="background:rgba(247,127,161,0.2);">Original Choreography</span>
+            <span class="dance-pill pill-intermediate">Intermediate</span>
+            <span class="dance-pill pill-playful">Puzzly</span>
           </div>
-          <div class="dance-card-notes">I'm working on dances of my own! Check back for original compositions as they come to life.</div>
+          <div class="dance-card-notes">A brain twister for dancers: The moves are simple, but with a twisty-turny progression.</div>
+        </div>
+
+        <div class="dance-card dc-coral fade-up">
+          <div class="dance-card-title">Peace Thru Dance</div>
+          <div class="dance-card-choreographer" style="color:var(--coral);">by Perry Shafran</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill pill-beginner">Beginner Friendly</span>
+            <span class="dance-pill pill-playful">Communal</span>
+          </div>
+          <div class="dance-card-notes">Brings everyone together to emphasize our communal joy. A great way to end the night!</div>
         </div>
 
       </div>
@@ -971,7 +937,7 @@
         <div>
           <p class="contact-blurb">
             Ready to bring the magic of contra dance to your event? I'd love to hear
-            about what you're planning. I'm friendly, I promise! 🌸
+            about what you're planning, and how we can fit dance into your celebration. 🌸
           </p>
           <div class="contact-links">
             <a href="mailto:jasminedavisdance@gmail.com" class="contact-link">📧 jasminedavisdance@gmail.com</a>
@@ -1020,7 +986,7 @@
 </section>
 
 <footer>
-  Made with 💕 & twirls · Jasmine Davis, Contra Dance Caller · Pittsburgh, PA
+  Made with 💖 & twirls · Jasmine Davis, Contra Dance Caller · Pittsburgh, PA
 </footer>
 
 <script>
