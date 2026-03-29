@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasmine Davis · Contra Dance Caller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">  <style>
+    :root {
+      --pink: #FFB7C5;
+      --pink-deep: #F77FA1;
+      --yellow: #FFE066;
+      --teal: #3DD6C8;
+      --coral: #FF6B6B;
+      --violet: #B97FE8;
+      --navy: #1A1040;
+      --green: #5DD87A;
+      --white: #FFFAF8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--pink);
+      color: var(--navy);
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND PATTERN ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,224,102,0.18) 0%, transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(61,214,200,0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(185,127,232,0.10) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Decorative folk dots pattern */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,107,107,0.12) 2px, transparent 2px),
+        radial-gradient(circle, rgba(61,214,200,0.10) 2px, transparent 2px);
+      background-size: 48px 48px, 72px 72px;
+      background-position: 0 0, 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── SHARED ── */
+    .container { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+    section { position: relative; z-index: 1; padding: 4rem 0; }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Indie Flower', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,224,102);
+      backdrop-filter: blur(8px);
+      border-bottom: 2.5px solid var(--navy);
+      padding: 0.75rem 1.5rem;
+    }
+
+    nav .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    nav .nav-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    nav ul a {
+      font-family: 'Caveat', cursive;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--navy);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav ul a:hover { background: var(--yellow); border-color: var(--navy); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 0 3rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-text { }
+
+    .hero-eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--coral);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      animation: wobble 3s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+
+    .hero-name {
+      font-family: 'Indie Flower', serif;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+      color: var(--navy);
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .hero-title {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--violet);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 0.7rem 1.8rem;
+      border-radius: 999px;
+      border: 2.5px solid var(--navy);
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 3px 3px 0 var(--navy);
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--navy);
+    }
+
+    .btn-primary { background: var(--coral); color: var(--white); }
+    .btn-secondary { background: var(--yellow); color: var(--navy); }
+    .btn-teal { background: var(--teal); color: var(--navy); }
+
+    /* ── HEADSHOT FRAME ── */
+    .headshot-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .headshot-frame {
+      position: relative;
+      width: 340px;
+      height: 400px;
+      border-radius: 55% 45% 60% 40% / 50% 55% 45% 50%;
+      background: var(--yellow);
+      border: 4px solid var(--navy);
+      overflow: hidden;
+      box-shadow: 8px 8px 0 var(--navy);
+      animation: float 5s ease-in-out infinite;
+      transition: border-radius 0.5s ease;
+    }
+
+    .headshot-frame:hover {
+      border-radius: 50%;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    .headshot-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--yellow) 0%, #FFD166 100%);
+    }
+
+    .headshot-placeholder .ph-emoji { font-size: 5rem; }
+
+    .headshot-placeholder p {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      opacity: 0.6;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    /* Real headshot (unhide by replacing the placeholder) */
+    .headshot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* Decorative badges around headshot */
+    .badge {
+      position: absolute;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--teal);
+      color: var(--navy);
+      border: 2.5px solid var(--navy);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      box-shadow: 2px 2px 0 var(--navy);
+      white-space: nowrap;
+    }
+
+    .badge-1 { top: 10px; right: -30px; background: var(--coral); color: var(--white); transform: rotate(8deg); }
+    .badge-2 { bottom: 40px; right: -40px; background: var(--violet); color: var(--white); transform: rotate(-5deg); }
+    .badge-3 { bottom: 10px; left: -20px; background: var(--green); transform: rotate(4deg); }
+
+    /* Scattered folk motifs */
+    .folk-deco {
+      position: absolute;
+      font-size: 2rem;
+      animation: spin-slow 12s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .folk-deco-1 { top: 30px; left: -50px; }
+    .folk-deco-2 { bottom: 80px; right: -60px; animation-direction: reverse; font-size: 1.5rem; }
+
+    /* ── DIVIDER ── */
+    .wavy-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wavy-divider svg { display: block; }
+
+    /* ── BIO ── */
+    #bio {
+      background: var(--white);
+      border-top: 3px solid var(--navy);
+      border-bottom: 3px solid var(--navy);
+    }
+
+    #bio .container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+    .bio-tag { background: var(--violet); color: var(--white); }
+
+    .bio-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      color: #2a1a50;
+    }
+
+    .bio-text p:last-child { margin-bottom: 0; }
+
+    .bio-highlights { }
+
+    .bio-highlights h3 {
+      font-family: 'Indie Flower', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--navy);
+    }
+
+    .highlight-card {
+      background: var(--pink);
+      border: 2.5px solid var(--navy);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      box-shadow: 3px 3px 0 var(--navy);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: transform 0.15s;
+    }
+
+    .highlight-card:hover { transform: translate(-2px, -2px); }
+
+    .highlight-card .hc-emoji { font-size: 1.5rem; flex-shrink: 0; }
+
+    .highlight-card .hc-text strong {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .highlight-card .hc-text span { font-size: 0.9rem; line-height: 1.5; }
+
+    .hc-teal { background: rgba(61,214,200,0.2); }
+    .hc-yellow { background: rgba(255,224,102,0.3); }
+    .hc-coral { background: rgba(255,107,107,0.15); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 5rem 0; }
+
+    .test-tag { background: var(--yellow); color: var(--navy); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border: 2.5px solid var(--navy);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 4px 4px 0 var(--navy);
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .testimonial-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0 var(--navy);
+    }
+
+    .testimonial-card:nth-child(even) { transform: rotate(1deg); }
+    .testimonial-card:nth-child(even):hover { transform: rotate(1deg) translate(-3px, -3px); }
+    .testimonial-card:nth-child(odd) { transform: rotate(-0.8deg); }
+    .testimonial-card:nth-child(odd):hover { transform: rotate(-0.8deg) translate(-3px, -3px); }
+
+    .quote-mark {
+      font-family: 'Indie Flower', serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--pink-deep);
+      margin-bottom: -0.5rem;
+      display: block;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .testimonial-card .attrib {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--violet);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card-accent-1 { border-top: 6px solid var(--teal); }
+    .card-accent-2 { border-top: 6px solid var(--coral); }
+    .card-accent-3 { border-top: 6px solid var(--violet); }
+    .card-accent-4 { border-top: 6px solid var(--green); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--navy);
+      color: var(--white);
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '🌸🌻🌹🌺🌸🌻🌹🌺🌸🌻🌹🌺🌸🌻🌹🌺🌸🌻🌹🌺';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.2rem;
+      opacity: 0.12;
+      overflow: hidden;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    #contact h2 { color: var(--yellow); }
+
+    .contact-tag { background: var(--teal); color: var(--navy); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-blurb {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: rgba(255,250,248,0.85);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.5);
+      transform: translateX(4px);
+    }
+
+    /* Booking form */
+    .booking-form {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .booking-form h3 {
+      font-family: 'Indie Flower', serif;
+      font-size: 1.5rem;
+      color: var(--teal);
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+
+    .form-group label {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255,250,248,0.7);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      color: var(--white);
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--teal); }
+
+    .form-group select option { background: var(--navy); }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      padding: 0.8rem;
+      background: var(--pink-deep);
+      color: var(--white);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: var(--teal);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 2px solid rgba(255,255,255,0.1);
+      text-align: center;
+      padding: 1.5rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: rgba(255,250,248,0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FLOATING FLOWERS ── */
+    .floating-flower {
+      position: fixed;
+      font-size: 1.4rem;
+      pointer-events: none;
+      z-index: 200;
+      opacity: 0;
+      animation: burst 1.2s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(-120px) scale(1.3) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── DANCES ── */
+    #dances { padding: 5rem 0; }
+
+    .dances-tag { background: var(--green); color: var(--navy); }
+
+    .dances-intro {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      color: #2a1a50;
+      font-style: italic;
+    }
+
+    .dances-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .dance-card {
+      background: var(--white);
+      border: 2.5px solid var(--navy);
+      border-radius: 18px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 4px 4px 0 var(--navy);
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dance-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+
+    .dance-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0 var(--navy);
+    }
+
+    .dance-card-title {
+      font-family: 'Indie Flower', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--navy);
+    }
+
+    .dance-card-choreographer {
+      font-family: 'Caveat', cursive;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .dance-card-meta {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .dance-pill {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+    }
+
+    .dance-card-notes {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #4a3070;
+    }
+
+    .dc-coral::before { background: var(--coral); }
+    .dc-teal::before { background: var(--teal); }
+    .dc-violet::before { background: var(--violet); }
+    .dc-yellow::before { background: var(--yellow); }
+    .dc-green::before { background: var(--green); }
+    .dc-pink::before { background: var(--pink-deep); }
+
+    .pill-beginner { background: rgba(93,216,122,0.25); }
+    .pill-intermediate { background: rgba(185,127,232,0.2); }
+    .pill-advanced { background: rgba(255,107,107,0.2); }
+    .pill-smooth { background: rgba(61,214,200,0.25); }
+    .pill-playful { background: rgba(255,224,102,0.4); }
+    .pill-elegant { background: rgba(185,127,232,0.2); }
+
+    /* ── ENTRANCE ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .headshot-wrap { order: -1; }
+      .headshot-frame { width: 260px; height: 300px; }
+      .badge-1 { right: 0; }
+      .badge-2 { right: 0; }
+      #bio .container { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-cta { justify-content: center; }
+      .hero-description { margin: 0 auto 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">🌸 Jasmine Davis</a>
+    <ul>
+      <li><a href="#bio">About</a></li>
+      <li><a href="#dances">Dances</a></li>
+      <li><a href="#testimonials">Kind Words</a></li>
+      <li><a href="#contact">Book Me</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text fade-up">
+        <div class="hero-eyebrow">✦ Contra Dance Caller ✦</div>
+        <h1 class="hero-name">Jasmine Davis</h1>
+        <div class="hero-title"></div>Dance Caller · Wrangler of Joyful Chaos</div>
+        <p class="hero-description">
+          Bringing the warmth, wit, and wild energy of contra dance to
+          weddings, festivals, community dances, and every celebration
+          in between. Let's make your event unforgettable, one twirl at a time.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Book a Dance 💃</a>
+          <a href="#bio" class="btn btn-secondary">Meet Me</a>
+        </div>
+      </div>
+
+      <div class="headshot-wrap fade-up">
+        <span class="folk-deco folk-deco-1">🌻</span>
+        <span class="folk-deco folk-deco-2">🌺</span>
+        <div class="headshot-frame">
+          <!-- 
+            To add your headshot: replace the .headshot-placeholder div below with:
+            <img src="your-photo.jpg" alt="Jasmine Davis, contra dance caller" />
+          -->
+          <!-- <div class="headshot-placeholder">
+            <span class="ph-emoji">🌸</span>
+            <p>Your headshot goes here!</p>
+          </div> -->
+          <img src="jasmine-davis-contra-dance-caller.jpg" alt="Jasmine Davis, contra dance caller" />
+
+        </div>
+        <span class="badge badge-1">✦ Weddings ✦</span>
+        <span class="badge badge-2">🎵 Live Band Friendly</span>
+        <span class="badge badge-3">All Ages!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIO ── -->
+<section id="bio">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-tag bio-tag">✦ About Me ✦</span>
+      <h2>The Story Behind the Calls</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+        <div class="bio-text">
+          <p>
+            I've been dancing for over 10 years, and what started as a
+            deep love of community and movement quickly became my greatest joy.
+            There is nothing quite like watching a room full of strangers become a
+            swirling, laughing, joyful community through dance.
+          </p>
+          <p>
+            I specialize in making every event feel accessible and warm — whether
+            you've danced contra a hundred times or never heard the word "do-si-do"
+            in your life. My calling style is clear, energetic, and always a little
+            bit playful.
+          </p>
+          <p>
+            I work beautifully with live acoustic bands and recorded music alike,
+            and I love collaborating with event organizers to build a program that
+            fits the mood and energy of your crowd.
+          </p>
+          <a href="#contact" class="btn btn-teal" style="margin-top:1rem;">Let's Dance Together →</a>
+        </div>
+
+        <div class="bio-highlights">
+          <h3>A Few Fun Facts 🌻</h3>
+          <div class="highlight-card hc-teal">
+            <span class="hc-emoji">💍</span>
+            <div class="hc-text">
+              <strong>Weddings</strong>
+              <span>I'd love to help you celebrate your joy through dance! From backyard celebrations to grand ballrooms.</span>
+            </div>
+          </div>
+          <div class="highlight-card hc-yellow">
+            <span class="hc-emoji">🗺️</span>
+            <div class="hc-text">
+              <strong>Available to Travel</strong>
+              <span>Based in Pittsburgh, PA, and happy to travel for the right event. Let's talk!</span>
+            </div>
+          </div>
+          <div class="highlight-card hc-coral">
+            <span class="hc-emoji">🎵</span>
+            <div class="hc-text">
+              <strong>Band & DJ Friendly</strong>
+              <span>I've worked with live contra, old-time, and Celtic bands, and great recorded sets.</span>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <span class="hc-emoji">🌱</span>
+            <div class="hc-text">
+              <strong>Beginner Friendly</strong>
+              <span>No experience needed! I teach as I call, so everyone can join in from step one.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-tag test-tag">💬 Kind Words</span>
+      <h2>What People Are Saying</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card card-accent-1">
+          <span class="quote-mark">"</span>
+          <p>I love your calling style to the music! Your positive attitude and enthusiasm are contagious, and your timing is perfect. Your teaching is clear and well-paced!</p>
+          <div class="attrib">🌸 Dancer Feedback</div>
+        </div>
+        <div class="testimonial-card card-accent-2">
+          <span class="quote-mark">"</span>
+          <p>Lovely enthusiasm and fun dances! I like your excitement!</p>
+          <div class="attrib">🌻 Dancer Feedback</div>
+        </div>
+        <div class="testimonial-card card-accent-3">
+          <span class="quote-mark">"</span>
+          <p>Professional, flexible, and just plain fun. Jasmine worked perfectly with our live band and had great energy from the very first call to the very last.</p>
+          <div class="attrib">🎶 Band Feedback</div>
+        </div>
+        <div class="testimonial-card card-accent-4">
+          <span class="quote-mark">"</span>
+          <p>Our community center hired Jasmine for our family night and it was an absolute hit — ages 5 to 85 were all on the floor and smiling!</p>
+          <div class="attrib">🌺 Organizer Feedback</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DANCES ── -->
+<section id="dances">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-tag dances-tag">💃 Dances I Love to Call</span>
+      <h2>A Taste of the Repertoire</h2>
+      <p class="dances-intro">
+        These are some of my favorite dances to call: the ones that make a room light up.
+      </p>
+      <div class="dances-grid">
+
+        <div class="dance-card dc-coral fade-up">
+          <div class="dance-card-title">Peace Thru Dance</div>
+          <div class="dance-card-choreographer" style="color:var(--coral);">by Perry Shafran</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill pill-beginner">Beginner Friendly</span>
+            <span class="dance-pill pill-playful">Communal</span>
+          </div>
+          <div class="dance-card-notes">Brings everyone together to emphasize our communal joy.</div>
+        </div>
+
+        <div class="dance-card dc-teal fade-up">
+          <div class="dance-card-title">Autumn Air</div>
+          <div class="dance-card-choreographer" style="color:var(--teal);">by Cary Ravitz</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill pill-intermediate">Intermediate</span>
+            <span class="dance-pill pill-smooth">Smooth</span>
+          </div>
+          <div class="dance-card-notes">Elegant and flowing, with enough spice for experienced dancers while still being accessible.</div>
+        </div>
+
+        <div class="dance-card dc-violet fade-up">
+          <div class="dance-card-title">Love and Kisses</div>
+          <div class="dance-card-choreographer" style="color:var(--violet);">by Ted Sanella</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill pill-intermediate">Intermediate</span>
+            <span class="dance-pill pill-playful">Playful</span>
+          </div>
+          <div class="dance-card-notes">You can't go wrong starting the night off with a circle mixer! Time to greet your fellow dancers for the evening!</div>
+        </div>
+
+        <div class="dance-card dc-yellow fade-up">
+          <div class="dance-card-title">Bubbly Beginnings</div>
+          <div class="dance-card-choreographer" style="color:#b08a00;">by Isaac Banner</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill pill-beginner">Beginner Friendly</span>
+            <span class="dance-pill pill-smooth">Sparkling</span>
+          </div>
+          <div class="dance-card-notes">Easy moves for dancing grooves. And you get to spend plenty of time with your partner!</div>
+        </div>
+
+        <div class="dance-card dc-green fade-up">
+          <div class="dance-card-title">Delphiniums and Daisies</div>
+          <div class="dance-card-choreographer" style="color:var(--green);">by Tanya Rotenberg</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill pill-intermediate">Intermediate</span>
+            <span class="dance-pill pill-elegant">Elegant</span>
+          </div>
+          <div class="dance-card-notes">Lovely to call, lovely to dance. Smooth, satisfying, beautiful.</div>
+        </div>
+
+        <div class="dance-card dc-pink fade-up" style="background: rgba(247,127,161,0.1);">
+          <div class="dance-card-title">More coming soon…</div>
+          <div class="dance-card-choreographer" style="color:var(--pink-deep);">by Jasmine Davis ✨</div>
+          <div class="dance-card-meta">
+            <span class="dance-pill" style="background:rgba(247,127,161,0.2);">Original Choreography</span>
+          </div>
+          <div class="dance-card-notes">I'm working on dances of my own! Check back for original compositions as they come to life.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-tag contact-tag">✉️ Get in Touch</span>
+      <h2>Let's Plan Your Dance!</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-blurb">
+            Ready to bring the magic of contra dance to your event? I'd love to hear
+            about what you're planning. I'm friendly, I promise! 🌸
+          </p>
+          <div class="contact-links">
+            <a href="mailto:jasminedavisdance@gmail.com" class="contact-link">📧 jasminedavisdance@gmail.com</a>
+            <!-- <a href="tel:+15550000000" class="contact-link">📞 (555) 000-0000</a> -->
+            <a href="https://instagram.com/jdfiberart" target="_blank" class="contact-link">📸 @JDFiberArt on Instagram</a>
+            <!-- <a href="https://facebook.com/" target="_blank" class="contact-link">🌐 Facebook Page</a> -->
+          </div>
+        </div>
+        <!-- <div class="booking-form">
+          <h3>Quick Booking Inquiry</h3>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Jane & John Doe" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Event Type</label>
+            <select>
+              <option value="">Select one...</option>
+              <option>Wedding</option>
+              <option>Community Dance</option>
+              <option>Festival / Fair</option>
+              <option>Private Party</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Event Date & Location</label>
+            <input type="text" placeholder="e.g. July 4th, 2025 – Portland, OR" />
+          </div>
+          <div class="form-group">
+            <label>Tell me about your event!</label>
+            <textarea placeholder="Expected attendance, vibe you're going for, any questions..."></textarea>
+          </div>
+          <button class="btn btn-primary form-submit" onclick="submitForm()">Send It! 🌸</button>
+          <div class="form-success" id="form-success">
+            🎉 Woo-hoo! I'll be in touch soon. Let's dance!
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with 💕 & twirls · Jasmine Davis, Contra Dance Caller · Pittsburgh, PA
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Flower burst on click
+  const flowers = ['🌸','🌺','🌻','🌹','✿','❀','🌼','💐'];
+
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('input, textarea, select, button, a')) return;
+    for (let i = 0; i < 3; i++) {
+      const el = document.createElement('div');
+      el.className = 'floating-flower';
+      el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+      el.style.left = (e.clientX + (Math.random() - 0.5) * 40) + 'px';
+      el.style.top = (e.clientY + (Math.random() - 0.5) * 20) + 'px';
+      el.style.animationDelay = (i * 0.12) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1400);
+    }
+  });
+
+  // Form submission (demo)
+  function submitForm() {
+    document.getElementById('form-success').style.display = 'block';
+    document.querySelector('.form-submit').style.display = 'none';
+  }
+
+  // Staggered highlight card entrance
+  document.querySelectorAll('.highlight-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.08) + 's';
+  });
+</script>
+</body>
+</html>
